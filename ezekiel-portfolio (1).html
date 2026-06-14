@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ezekiel Adesina — Claude Code & AI Automation Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0a0a0f;
+  --paper:#f8f7f4;
+  --purple:#7c3aed;
+  --purple-light:#ede9fe;
+  --teal:#0d9488;
+  --teal-light:#ccfbf1;
+  --coral:#f43f5e;
+  --coral-light:#ffe4e6;
+  --amber:#f59e0b;
+  --amber-light:#fef3c7;
+  --green:#16a34a;
+  --green-light:#dcfce7;
+  --blue:#2563eb;
+  --blue-light:#dbeafe;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --font-display:'Space Grotesk',sans-serif;
+  --font-mono:'Space Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-display);background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;background:rgba(248,247,244,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--purple);letter-spacing:-0.02em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:var(--paper);font-size:13px;font-weight:600;padding:7px 18px;border-radius:100px;text-decoration:none;transition:background 0.2s}
+.nav-cta:hover{background:var(--purple)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:6rem 2rem 4rem;max-width:1100px;margin:0 auto}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--purple-light);color:var(--purple);font-size:12px;font-weight:600;letter-spacing:0.08em;padding:5px 14px;border-radius:100px;margin-bottom:2rem;text-transform:uppercase}
+.hero-eyebrow span{width:6px;height:6px;background:var(--purple);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+h1{font-size:clamp(2.8rem,7vw,5.5rem);font-weight:700;line-height:1.05;letter-spacing:-0.03em;margin-bottom:1.5rem}
+h1 .line-accent{color:var(--purple)}
+h1 .line-teal{color:var(--teal)}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:560px;margin-bottom:2.5rem;line-height:1.7}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:4rem}
+.btn-primary{background:var(--purple);color:#fff;padding:13px 28px;border-radius:100px;text-decoration:none;font-weight:600;font-size:15px;transition:transform 0.15s,box-shadow 0.15s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,58,237,0.3)}
+.btn-outline{border:1.5px solid var(--ink);color:var(--ink);padding:12px 28px;border-radius:100px;text-decoration:none;font-weight:600;font-size:15px;transition:all 0.15s}
+.btn-outline:hover{background:var(--ink);color:var(--paper)}
+.hero-stats{display:flex;gap:3rem;flex-wrap:wrap}
+.stat-val{font-size:2rem;font-weight:700;font-family:var(--font-mono);letter-spacing:-0.04em}
+.stat-label{font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
+.stat-val.purple{color:var(--purple)}
+.stat-val.teal{color:var(--teal)}
+.stat-val.coral{color:var(--coral)}
+.stat-val.green{color:var(--green)}
+
+/* HERO MARQUEE */
+.marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:12px 0;margin:4rem 0 0;background:#fff}
+.marquee-track{display:flex;gap:2rem;animation:marquee 22s linear infinite;width:max-content}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.marquee-dot{width:5px;height:5px;background:var(--purple);border-radius:50%}
+
+/* SECTION SHELL */
+section{padding:6rem 2rem;max-width:1100px;margin:0 auto}
+.section-eyebrow{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.section-title{font-size:clamp(2rem,4vw,3rem);font-weight:700;letter-spacing:-0.03em;margin-bottom:1rem;line-height:1.1}
+.section-sub{font-size:1rem;color:var(--muted);max-width:520px;margin-bottom:3rem;line-height:1.7}
+
+/* DIVIDER */
+.divider{border:none;border-top:1px solid var(--border);max-width:1100px;margin:0 auto}
+
+/* SERVICES GRID */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-bottom:3rem}
+.service-card{border-radius:16px;padding:1.75rem;transition:transform 0.2s;cursor:default}
+.service-card:hover{transform:translateY(-4px)}
+.service-card.purple{background:var(--purple-light)}
+.service-card.teal{background:var(--teal-light)}
+.service-card.coral{background:var(--coral-light)}
+.service-card.amber{background:var(--amber-light)}
+.service-card.green{background:var(--green-light)}
+.service-card.blue{background:var(--blue-light)}
+.work-tag{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem;opacity:0.6}
+.service-card h3{font-size:1.15rem;font-weight:700;margin-bottom:0.4rem;letter-spacing:-0.02em}
+.service-card p{font-size:13px;line-height:1.65;opacity:0.75}
+.service-card .card-icon{font-size:2.2rem;margin-bottom:0.75rem;display:block}
+
+/* PROJECTS SECTION */
+#projects{background:#fff;max-width:100%;padding:6rem 2rem}
+.projects-inner{max-width:1100px;margin:0 auto}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.project-card{border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#fff;transition:transform 0.2s,box-shadow 0.2s}
+.project-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.08)}
+.project-preview{height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;font-family:var(--font-mono)}
+
+/* Project preview: Website builder */
+.preview-website{background:linear-gradient(135deg,#ede9fe,#dbeafe);padding:1rem}
+.pw-browser{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.1);width:100%}
+.pw-bar{background:#f3f4f6;padding:6px 10px;display:flex;align-items:center;gap:6px}
+.pw-dot{width:7px;height:7px;border-radius:50%}
+.pw-url{background:#fff;border-radius:4px;flex:1;height:14px;margin-left:4px;font-size:8px;color:#9ca3af;display:flex;align-items:center;padding:0 6px}
+.pw-body{padding:10px;display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.pw-sidebar{display:flex;flex-direction:column;gap:4px}
+.pw-block{border-radius:3px;height:10px}
+.pw-content{display:flex;flex-direction:column;gap:4px}
+
+/* Project preview: Automation workflow */
+.preview-automation{background:linear-gradient(135deg,#ccfbf1,#dcfce7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:1rem}
+.auto-node{background:#fff;border-radius:8px;padding:5px 14px;font-size:10px;font-weight:600;border:1px solid var(--border);display:flex;align-items:center;gap:6px}
+.auto-arrow{color:var(--teal);font-size:14px;font-weight:700}
+
+/* Project preview: MCP Terminal */
+.preview-terminal{background:#0f1117;padding:1rem;font-size:10px;line-height:1.7;color:#d1d5db}
+
+/* Project preview: Dashboard */
+.preview-dashboard{background:linear-gradient(135deg,#fef3c7,#ffe4e6);padding:1rem}
+.dash-mock{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.08)}
+.dash-mock-header{background:#7c3aed;height:28px;display:flex;align-items:center;padding:0 10px;gap:6px}
+.dash-mock-body{padding:8px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+.dash-mock-card{background:#f9fafb;border-radius:4px;padding:4px 6px}
+.dmc-val{font-size:11px;font-weight:700;color:var(--ink)}
+.dmc-lbl{font-size:8px;color:var(--muted)}
+
+/* Project preview: AI chat */
+.preview-chat{background:linear-gradient(135deg,#ede9fe,#ffe4e6);padding:1rem;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.chat-bubble{border-radius:10px;padding:6px 10px;font-size:9px;max-width:80%;line-height:1.5}
+.chat-user{background:#7c3aed;color:#fff;align-self:flex-end}
+.chat-ai{background:#fff;border:1px solid var(--border);color:var(--ink);align-self:flex-start}
+.chat-typing{background:#fff;border:1px solid var(--border);border-radius:10px;padding:6px 10px;width:40px;display:flex;gap:3px;align-items:center}
+.chat-dot{width:4px;height:4px;background:var(--muted);border-radius:50%;animation:blink 1.2s infinite}
+.chat-dot:nth-child(2){animation-delay:0.2s}
+.chat-dot:nth-child(3){animation-delay:0.4s}
+@keyframes blink{0%,100%{opacity:0.3}50%{opacity:1}}
+
+/* Project preview: CI pipeline */
+.preview-ci{background:#0f1117;padding:1rem;display:flex;flex-direction:column;gap:5px;justify-content:center}
+.ci-step{display:flex;align-items:center;gap:6px;font-size:9px}
+.ci-icon{width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0}
+
+.project-info{padding:1.25rem}
+.project-info h3{font-size:1rem;font-weight:700;margin-bottom:4px;letter-spacing:-0.01em}
+.project-info p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:10px}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ptag{font-size:10px;font-weight:600;padding:3px 10px;border-radius:100px;background:var(--purple-light);color:var(--purple)}
+.ptag.teal{background:var(--teal-light);color:var(--teal)}
+.ptag.coral{background:var(--coral-light);color:var(--coral)}
+.ptag.amber{background:var(--amber-light);color:#92400e}
+.ptag.green{background:var(--green-light);color:var(--green)}
+
+/* AUTOMATION SAMPLES */
+#automation{background:var(--ink);color:var(--paper);max-width:100%;padding:6rem 2rem}
+.automation-inner{max-width:1100px;margin:0 auto}
+#automation .section-eyebrow{color:rgba(255,255,255,0.4)}
+#automation .section-title{color:#fff}
+#automation .section-sub{color:rgba(255,255,255,0.55)}
+.auto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem}
+.auto-card{background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:16px;overflow:hidden;transition:border-color 0.2s}
+.auto-card:hover{border-color:rgba(124,58,237,0.5)}
+.auto-card-header{padding:1.25rem 1.25rem 0.75rem;border-bottom:1px solid rgba(255,255,255,0.06)}
+.auto-card-tag{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:6px}
+.auto-card h3{font-size:14px;font-weight:600;color:#fff;margin-bottom:4px}
+.auto-card-sub{font-size:12px;color:rgba(255,255,255,0.45);line-height:1.5}
+.auto-card-body{padding:1rem 1.25rem;font-family:var(--font-mono);font-size:11px;line-height:1.85}
+.ag{color:#4ade80}.ay{color:#facc15}.ab{color:#60a5fa}.ap{color:#c084fc}.ar{color:#f87171}.am{color:rgba(255,255,255,0.25)}.aw{color:#f1f5f9}
+
+/* FEATURED PROJECT */
+#featured{background:#1a0533;color:var(--paper);max-width:100%;padding:6rem 2rem}
+.featured-inner{max-width:1100px;margin:0 auto}
+#featured .section-eyebrow{color:rgba(255,255,255,0.4)}
+#featured .section-title{color:#fff}
+#featured .section-sub{color:rgba(255,255,255,0.55)}
+.project-showcase{background:#111827;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.08)}
+.project-topbar{background:#1f2937;padding:12px 16px;display:flex;align-items:center;gap:8px}
+.proj-dot{width:10px;height:10px;border-radius:50%}
+.proj-tab{background:#374151;color:rgba(255,255,255,0.5);font-family:var(--font-mono);font-size:11px;padding:4px 14px;border-radius:6px;margin-left:8px}
+.proj-tab.active{background:var(--purple);color:#fff}
+.project-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.proj-terminal{padding:1.5rem;font-family:var(--font-mono);font-size:12px;line-height:1.9;border-right:1px solid rgba(255,255,255,0.06)}
+.proj-results{padding:1.5rem}
+.proj-results-title{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:1rem}
+.result-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px}
+.result-row:last-child{border:none}
+.result-label{color:rgba(255,255,255,0.5)}
+.result-val{font-family:var(--font-mono);font-weight:700}
+.g{color:#4ade80}.y{color:#facc15}.b{color:#60a5fa}.p{color:#c084fc}.r{color:#f87171}.m{color:rgba(255,255,255,0.3)}.w{color:#f1f5f9}
+
+/* SKILLS */
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.skill-group{margin-bottom:2rem}
+.skill-group-title{font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.75rem}
+.skill-pill-row{display:flex;flex-wrap:wrap;gap:7px}
+.skill-pill{font-size:12px;font-weight:500;padding:5px 13px;border-radius:100px;border:1.5px solid}
+.pill-purple{background:var(--purple-light);color:var(--purple);border-color:var(--purple-light)}
+.pill-teal{background:var(--teal-light);color:var(--teal);border-color:var(--teal-light)}
+.pill-coral{background:var(--coral-light);color:var(--coral);border-color:var(--coral-light)}
+.pill-amber{background:var(--amber-light);color:#92400e;border-color:var(--amber-light)}
+.pill-green{background:var(--green-light);color:var(--green);border-color:var(--green-light)}
+.exp-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.25rem;margin-bottom:1rem}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.exp-title{font-size:14px;font-weight:700}
+.exp-date{font-size:11px;color:var(--muted);font-family:var(--font-mono)}
+.exp-company{font-size:12px;color:var(--purple);font-weight:600;margin-bottom:5px}
+.exp-desc{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* CONTACT */
+#contact{text-align:center}
+.contact-card{background:linear-gradient(135deg,var(--purple-light) 0%,var(--teal-light) 100%);border-radius:24px;padding:4rem 2rem;max-width:700px;margin:0 auto}
+.contact-card h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;letter-spacing:-0.03em;margin-bottom:1rem}
+.contact-card p{font-size:1rem;color:var(--muted);margin-bottom:2rem;line-height:1.7}
+.contact-links{display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap}
+.contact-link{display:flex;align-items:center;gap:8px;padding:11px 22px;border-radius:100px;font-weight:600;font-size:13px;text-decoration:none;transition:transform 0.15s,opacity 0.15s}
+.contact-link:hover{transform:translateY(-2px);opacity:0.9}
+.cl-email{background:var(--purple);color:#fff}
+.cl-upwork{background:#14a800;color:#fff}
+.cl-github{background:var(--ink);color:#fff}
+.cl-linkedin{background:#0077b5;color:#fff}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem;font-size:12px;color:var(--muted);border-top:1px solid var(--border)}
+
+@media(max-width:700px){
+  .project-body{grid-template-columns:1fr}
+  .proj-terminal{border-right:none;border-bottom:1px solid rgba(255,255,255,0.06)}
+  .skills-layout{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ezekiel.dev</div>
+  <ul class="nav-links">
+    <li><a href="#work">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#automation">Automation</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://www.upwork.com/freelancers/~011c0f4ce041d57edf" target="_blank" class="nav-cta">Hire me on Upwork</a>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-eyebrow"><span></span> Available for new projects</div>
+  <h1>
+    Ezekiel Adesina<br>
+    <span class="line-accent">Claude Code &</span><br>
+    <span class="line-teal">AI Automation Dev</span>
+  </h1>
+  <p class="hero-sub">I build production-ready websites, AI automation workflows, and MCP integrations using Claude Code — faster iteration, smarter engineering, cleaner output. Trusted by teams who need it done right.</p>
+  <div class="hero-actions">
+    <a href="#projects" class="btn-primary">See my work</a>
+    <a href="https://www.upwork.com/freelancers/~011c0f4ce041d57edf" target="_blank" class="btn-outline">Let's talk on Upwork</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-val purple">15+</div>
+      <div class="stat-label">Projects shipped</div>
+    </div>
+    <div>
+      <div class="stat-val teal">3x</div>
+      <div class="stat-label">Faster with Claude Code</div>
+    </div>
+    <div>
+      <div class="stat-val coral">100%</div>
+      <div class="stat-label">CI-tested builds</div>
+    </div>
+    <div>
+      <div class="stat-val green">∞</div>
+      <div class="stat-label">Automations possible</div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="marquee-dot"></span>Claude Code Websites</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>AI Automation</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>MCP Server Development</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Agent Workflows</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>CI Pipelines</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>API Integrations</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Test Harnesses</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Multi-page Sites</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Claude Code Websites</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>AI Automation</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>MCP Server Development</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Agent Workflows</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>CI Pipelines</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>API Integrations</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Test Harnesses</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Multi-page Sites</span>
+    </div>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<!-- SERVICES -->
+<section id="work">
+  <div class="section-eyebrow">What I build</div>
+  <h2 class="section-title">Every service. Fully engineered.</h2>
+  <p class="section-sub">From landing pages to complex AI automation systems — built with Claude Code and a focus on reliability, speed, and real results.</p>
+  <div class="services-grid">
+    <div class="service-card purple">
+      <span class="card-icon">🤖</span>
+      <div class="work-tag">AI-powered</div>
+      <h3>Claude Code websites</h3>
+      <p>Full-stack web products built using Claude Code — faster iteration, smarter scaffolding, pixel-perfect output.</p>
+    </div>
+    <div class="service-card teal">
+      <span class="card-icon">⚙️</span>
+      <div class="work-tag">Automation</div>
+      <h3>Claude AI automations</h3>
+      <p>End-to-end automation workflows powered by Claude AI — from data pipelines to intelligent agent systems that work 24/7.</p>
+    </div>
+    <div class="service-card coral">
+      <span class="card-icon">🔌</span>
+      <div class="work-tag">Integrations</div>
+      <h3>MCP plugin development</h3>
+      <p>Custom MCP servers and plugins that connect your tools, automate workflows, and extend Claude's reach into your product.</p>
+    </div>
+    <div class="service-card amber">
+      <span class="card-icon">🧪</span>
+      <div class="work-tag">Quality</div>
+      <h3>Testing & CI pipelines</h3>
+      <p>Deterministic, reproducible test harnesses for Claude Code environments — regression testing, benchmarking, CI-ready output.</p>
+    </div>
+    <div class="service-card green">
+      <span class="card-icon">🔗</span>
+      <div class="work-tag">APIs</div>
+      <h3>API integrations</h3>
+      <p>Seamless API integrations connecting your existing stack to AI-powered services, third-party tools, and custom backends.</p>
+    </div>
+    <div class="service-card blue">
+      <span class="card-icon">⚡</span>
+      <div class="work-tag">Web apps</div>
+      <h3>Multi-page web apps</h3>
+      <p>Responsive, accessible, cross-platform sites built to perform — portfolios, SaaS landing pages, dashboards, and more.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background:#fff;max-width:100%;padding:6rem 2rem">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-eyebrow">Portfolio</div>
+    <h2 class="section-title">Real projects. Real results.</h2>
+    <p class="section-sub">A selection of websites, automation tools, and AI systems I've built for clients and teams.</p>
+    <div class="projects-grid">
+
+      <!-- Project 1: Website -->
+      <div class="project-card">
+        <div class="project-preview preview-website">
+          <div class="pw-browser" style="width:90%">
+            <div class="pw-bar">
+              <div class="pw-dot" style="background:#ff5f57"></div>
+              <div class="pw-dot" style="background:#febc2e"></div>
+              <div class="pw-dot" style="background:#28c840"></div>
+              <div class="pw-url">ezekiel.dev</div>
+            </div>
+            <div class="pw-body">
+              <div class="pw-sidebar">
+                <div class="pw-block" style="background:#7c3aed;width:100%"></div>
+                <div class="pw-block" style="background:#e5e7eb;width:80%"></div>
+                <div class="pw-block" style="background:#e5e7eb;width:90%"></div>
+                <div class="pw-block" style="background:#e5e7eb;width:60%"></div>
+              </div>
+              <div class="pw-content">
+                <div class="pw-block" style="background:#0f1117;height:16px;width:70%;border-radius:3px"></div>
+                <div class="pw-block" style="background:#e5e7eb;width:100%"></div>
+                <div class="pw-block" style="background:#e5e7eb;width:90%"></div>
+                <div style="display:flex;gap:4px;margin-top:2px">
+                  <div style="background:#7c3aed;border-radius:4px;padding:3px 8px;font-size:7px;color:#fff;font-weight:700">Get started</div>
+                  <div style="background:#f3f4f6;border-radius:4px;padding:3px 8px;font-size:7px;color:#374151;font-weight:600">Learn more</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3>Claude Code portfolio site</h3>
+          <p>Multi-page developer portfolio built end-to-end with Claude Code. Responsive, animated, and deployed in hours not days.</p>
+          <div class="project-tags">
+            <span class="ptag">Claude Code</span>
+            <span class="ptag">HTML/CSS</span>
+            <span class="ptag teal">JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: AI Chat Automation -->
+      <div class="project-card">
+        <div class="project-preview preview-chat">
+          <div class="chat-bubble chat-user">Summarise all leads from today's CRM</div>
+          <div class="chat-bubble chat-ai">📊 Found 14 new leads. Top 3 by score: Acme Corp ($120k), BrightTech ($85k), Nova Ltd ($60k)…</div>
+          <div class="chat-bubble chat-user">Draft follow-up emails for all of them</div>
+          <div class="chat-typing"><div class="chat-dot"></div><div class="chat-dot"></div><div class="chat-dot"></div></div>
+        </div>
+        <div class="project-info">
+          <h3>AI-powered CRM automation</h3>
+          <p>Claude AI agent that reads CRM data, scores leads, and drafts personalised follow-up emails — fully automated.</p>
+          <div class="project-tags">
+            <span class="ptag">Claude AI</span>
+            <span class="ptag teal">Automation</span>
+            <span class="ptag coral">CRM</span>
+            <span class="ptag green">API</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3: Automation Workflow -->
+      <div class="project-card">
+        <div class="project-preview preview-automation">
+          <div class="auto-node" style="background:#ede9fe;border-color:#c4b5fd"><span style="font-size:14px">📥</span> New form submission</div>
+          <div class="auto-arrow">↓</div>
+          <div class="auto-node" style="background:#ccfbf1;border-color:#99f6e4"><span style="font-size:14px">🤖</span> Claude AI classifies</div>
+          <div class="auto-arrow">↓</div>
+          <div class="auto-node" style="background:#dcfce7;border-color:#bbf7d0"><span style="font-size:14px">✉️</span> Auto-send response</div>
+          <div class="auto-arrow">↓</div>
+          <div class="auto-node" style="background:#fef3c7;border-color:#fde68a"><span style="font-size:14px">📋</span> Log to Notion</div>
+        </div>
+        <div class="project-info">
+          <h3>Intake & routing automation</h3>
+          <p>End-to-end workflow that captures form submissions, uses Claude to classify intent, routes responses, and logs everything.</p>
+          <div class="project-tags">
+            <span class="ptag">Claude AI</span>
+            <span class="ptag teal">Workflow</span>
+            <span class="ptag amber">Notion</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4: Dashboard -->
+      <div class="project-card">
+        <div class="project-preview preview-dashboard">
+          <div class="dash-mock" style="width:100%">
+            <div class="dash-mock-header">
+              <div style="width:8px;height:8px;background:rgba(255,255,255,0.3);border-radius:50%"></div>
+              <div style="width:8px;height:8px;background:rgba(255,255,255,0.3);border-radius:50%"></div>
+              <div style="flex:1;text-align:center;font-size:9px;color:rgba(255,255,255,0.8);font-family:var(--font-mono)">analytics dashboard</div>
+            </div>
+            <div class="dash-mock-body">
+              <div class="dash-mock-card"><div class="dmc-val">$84k</div><div class="dmc-lbl">Revenue</div></div>
+              <div class="dash-mock-card"><div class="dmc-val">1,240</div><div class="dmc-lbl">Users</div></div>
+              <div class="dash-mock-card"><div class="dmc-val">98%</div><div class="dmc-lbl">Uptime</div></div>
+            </div>
+            <div style="padding:6px 8px;display:flex;flex-direction:column;gap:3px">
+              <div style="background:#7c3aed;border-radius:2px;height:6px;width:70%"></div>
+              <div style="background:#e5e7eb;border-radius:2px;height:6px;width:90%"></div>
+              <div style="background:#0d9488;border-radius:2px;height:6px;width:55%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3>Real-time analytics dashboard</h3>
+          <p>Claude Code-built dashboard with live metrics, chart visualisations, and AI-generated summaries of business performance.</p>
+          <div class="project-tags">
+            <span class="ptag">Claude Code</span>
+            <span class="ptag teal">React</span>
+            <span class="ptag coral">Charts</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 5: MCP Terminal -->
+      <div class="project-card">
+        <div class="project-preview preview-terminal">
+          <span style="color:rgba(255,255,255,0.3)">$</span> <span style="color:#f1f5f9">npx harness run</span> <span style="color:#60a5fa">--plugin=crm-mcp</span><br>
+          <span style="color:#4ade80">✔</span> <span style="color:#f1f5f9">Env isolated</span> <span style="color:rgba(255,255,255,0.3)">[env-7f2a]</span><br>
+          <span style="color:#4ade80">✔</span> <span style="color:#f1f5f9">Plugin loaded:</span> <span style="color:#c084fc">crm-mcp@1.3</span><br>
+          <span style="color:#4ade80">  PASS</span> <span style="color:#f1f5f9">01 · Lead sync</span> <span style="color:rgba(255,255,255,0.3)">1.2s</span><br>
+          <span style="color:#4ade80">  PASS</span> <span style="color:#f1f5f9">02 · Email draft</span> <span style="color:rgba(255,255,255,0.3)">2.4s</span><br>
+          <span style="color:#facc15">  RUN </span> <span style="color:#f1f5f9">03 · Report gen</span> <span style="color:rgba(255,255,255,0.3)">running…</span>
+        </div>
+        <div class="project-info">
+          <h3>MCP testing harness</h3>
+          <p>Automated test framework for Claude Code MCP plugins — isolated envs, full telemetry, and CI-ready output.</p>
+          <div class="project-tags">
+            <span class="ptag">MCP</span>
+            <span class="ptag teal">Testing</span>
+            <span class="ptag amber">CI/CD</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 6: CI Pipeline -->
+      <div class="project-card">
+        <div class="project-preview preview-ci">
+          <div class="ci-step">
+            <div class="ci-icon" style="background:#4ade80;color:#0a0a0f">✓</div>
+            <span style="color:#4ade80;font-family:var(--font-mono);font-size:10px">build</span>
+            <span style="color:rgba(255,255,255,0.3);font-size:9px;font-family:var(--font-mono)">12s</span>
+          </div>
+          <div class="ci-step">
+            <div class="ci-icon" style="background:#4ade80;color:#0a0a0f">✓</div>
+            <span style="color:#4ade80;font-family:var(--font-mono);font-size:10px">test · 48 passed</span>
+            <span style="color:rgba(255,255,255,0.3);font-size:9px;font-family:var(--font-mono)">34s</span>
+          </div>
+          <div class="ci-step">
+            <div class="ci-icon" style="background:#facc15;color:#0a0a0f">▶</div>
+            <span style="color:#facc15;font-family:var(--font-mono);font-size:10px">deploy · staging</span>
+            <span style="color:rgba(255,255,255,0.3);font-size:9px;font-family:var(--font-mono)">running…</span>
+          </div>
+          <div class="ci-step">
+            <div class="ci-icon" style="background:#374151;color:#6b7280">○</div>
+            <span style="color:rgba(255,255,255,0.3);font-family:var(--font-mono);font-size:10px">deploy · production</span>
+          </div>
+          <div style="margin-top:6px;background:#374151;border-radius:3px;height:4px;overflow:hidden">
+            <div style="background:#7c3aed;height:4px;width:60%;border-radius:3px"></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3>Automated CI/CD pipeline</h3>
+          <p>Full build-test-deploy pipeline with Claude Code integration — catches regressions before they hit production.</p>
+          <div class="project-tags">
+            <span class="ptag">CI/CD</span>
+            <span class="ptag teal">DevOps</span>
+            <span class="ptag green">Automated</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AUTOMATION SAMPLES -->
+<section id="automation" style="background:var(--ink);color:var(--paper);max-width:100%;padding:6rem 2rem">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-eyebrow" style="color:rgba(255,255,255,0.4)">Claude AI automations</div>
+    <h2 class="section-title" style="color:#fff">Automations I've built</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.55)">Real automation samples showing how Claude AI connects systems, processes data, and handles workflows without human intervention.</p>
+    <div class="auto-grid">
+
+      <div class="auto-card">
+        <div class="auto-card-header">
+          <div class="auto-card-tag">Lead management</div>
+          <h3>CRM lead scoring & outreach</h3>
+          <div class="auto-card-sub">Claude reads new CRM entries, scores them by intent, and auto-drafts personalised emails</div>
+        </div>
+        <div class="auto-card-body">
+          <span class="ab">trigger:</span> <span class="aw">new CRM contact added</span><br>
+          <span class="ap">→ claude:</span> <span class="aw">score_lead(contact)</span><br>
+          <span class="ag">  score: 94/100 · intent: HIGH</span><br>
+          <span class="ap">→ claude:</span> <span class="aw">draft_email(lead, tone="warm")</span><br>
+          <span class="ag">  ✔ email queued for review</span><br>
+          <span class="ay">→ notify:</span> <span class="aw">slack #sales-alerts</span>
+        </div>
+      </div>
+
+      <div class="auto-card">
+        <div class="auto-card-header">
+          <div class="auto-card-tag">Content pipeline</div>
+          <h3>Blog post & social auto-generator</h3>
+          <div class="auto-card-sub">Turns a topic brief into a full blog post + 5 social variants in one run</div>
+        </div>
+        <div class="auto-card-body">
+          <span class="ab">input:</span> <span class="aw">"Claude Code for freelancers"</span><br>
+          <span class="ap">→ claude:</span> <span class="aw">generate_blog(topic, 1200w)</span><br>
+          <span class="ag">  ✔ blog.md written (1,247 words)</span><br>
+          <span class="ap">→ claude:</span> <span class="aw">generate_social(blog, platforms)</span><br>
+          <span class="ag">  ✔ twitter · linkedin · threads</span><br>
+          <span class="ay">→ upload:</span> <span class="aw">notion + buffer scheduled</span>
+        </div>
+      </div>
+
+      <div class="auto-card">
+        <div class="auto-card-header">
+          <div class="auto-card-tag">Data processing</div>
+          <h3>Invoice & document extractor</h3>
+          <div class="auto-card-sub">Reads PDF invoices, extracts structured data, and syncs to spreadsheet automatically</div>
+        </div>
+        <div class="auto-card-body">
+          <span class="ab">input:</span> <span class="aw">invoice_march.pdf (14 pages)</span><br>
+          <span class="ap">→ claude:</span> <span class="aw">extract_data(pdf)</span><br>
+          <span class="ag">  vendor: Acme Corp</span><br>
+          <span class="ag">  amount: $4,820 · due: Apr 30</span><br>
+          <span class="ap">→ claude:</span> <span class="aw">write_to_sheet(data)</span><br>
+          <span class="ag">  ✔ row 47 updated · alert sent</span>
+        </div>
+      </div>
+
+      <div class="auto-card">
+        <div class="auto-card-header">
+          <div class="auto-card-tag">Support automation</div>
+          <h3>Customer support triage bot</h3>
+          <div class="auto-card-sub">Claude reads support tickets, classifies urgency, drafts replies, and escalates edge cases</div>
+        </div>
+        <div class="auto-card-body">
+          <span class="ab">ticket:</span> <span class="aw">"payment failed, need refund"</span><br>
+          <span class="ap">→ claude:</span> <span class="aw">classify(ticket)</span><br>
+          <span class="ag">  category: billing · urgency: HIGH</span><br>
+          <span class="ap">→ claude:</span> <span class="aw">draft_reply(ticket, policy)</span><br>
+          <span class="ag">  ✔ reply drafted for approval</span><br>
+          <span class="ay">→ escalate:</span> <span class="aw">billing team notified</span>
+        </div>
+      </div>
+
+      <div class="auto-card">
+        <div class="auto-card-header">
+          <div class="auto-card-tag">Research agent</div>
+          <h3>Competitor monitoring agent</h3>
+          <div class="auto-card-sub">Weekly agent that scans competitor sites, summarises changes, and emails a digest</div>
+        </div>
+        <div class="auto-card-body">
+          <span class="ab">schedule:</span> <span class="aw">every monday 08:00</span><br>
+          <span class="ap">→ claude:</span> <span class="aw">scrape_and_diff(competitors)</span><br>
+          <span class="ag">  3 pricing changes detected</span><br>
+          <span class="ag">  2 new feature pages found</span><br>
+          <span class="ap">→ claude:</span> <span class="aw">generate_digest(changes)</span><br>
+          <span class="ay">→ email:</span> <span class="aw">team@company.com sent</span>
+        </div>
+      </div>
+
+      <div class="auto-card">
+        <div class="auto-card-header">
+          <div class="auto-card-tag">MCP integration</div>
+          <h3>Multi-tool workflow orchestrator</h3>
+          <div class="auto-card-sub">Claude coordinates across Notion, Gmail, Slack, and custom APIs in a single workflow</div>
+        </div>
+        <div class="auto-card-body">
+          <span class="ab">trigger:</span> <span class="aw">project marked "complete"</span><br>
+          <span class="ap">→ mcp:</span> <span class="aw">notion.update_status(done)</span><br>
+          <span class="ag">  ✔ page updated</span><br>
+          <span class="ap">→ mcp:</span> <span class="aw">gmail.send_invoice(client)</span><br>
+          <span class="ag">  ✔ invoice emailed</span><br>
+          <span class="ap">→ mcp:</span> <span class="aw">slack.notify(#delivered)</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROJECT -->
+<section id="featured" style="background:#1a0533;max-width:100%;padding:6rem 2rem">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-eyebrow" style="color:rgba(255,255,255,0.4)">Featured project</div>
+    <h2 class="section-title" style="color:#fff">Claude Code test harness</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.55)">An automated testing framework for MCP servers — isolated environments, full telemetry, CI-ready output.</p>
+    <div class="project-showcase">
+      <div class="project-topbar">
+        <div class="proj-dot" style="background:#ff5f57"></div>
+        <div class="proj-dot" style="background:#febc2e"></div>
+        <div class="proj-dot" style="background:#28c840"></div>
+        <div class="proj-tab active">terminal</div>
+        <div class="proj-tab">report</div>
+      </div>
+      <div class="project-body">
+        <div class="proj-terminal">
+          <span class="m">$</span> <span class="w">npx bluefox-harness run</span> <span class="b">--plugin=mortgage-mcp</span><br>
+          <br>
+          <span class="g">✔</span> <span class="w">Isolated env created</span> <span class="m">[env-a3f91c]</span><br>
+          <span class="g">✔</span> <span class="w">Disabled</span> <span class="r">14 MCP servers</span><br>
+          <span class="g">✔</span> <span class="w">Loaded:</span> <span class="p">mortgage-mcp@2.1.4</span><br>
+          <br>
+          <span class="b">▶ Running 6 tests</span><br>
+          <br>
+          <span class="g">  PASS</span> <span class="w">01 · DSCR calculation</span> <span class="m">2.3s</span><br>
+          <span class="g">  PASS</span> <span class="w">02 · Rate lock flow</span> <span class="m">3.1s</span><br>
+          <span class="g">  PASS</span> <span class="w">03 · Multi-unit intake</span> <span class="m">4.7s</span><br>
+          <span class="r">  FAIL</span> <span class="w">04 · Approval language</span> <span class="m">1.8s</span><br>
+          <span class="y">  RUN </span> <span class="w">05 · Finance handoff</span> <span class="m">running…</span><br>
+          <br>
+          <span class="m">────────────────────────</span><br>
+          <span class="w">Tokens in</span> <span class="g">12,840</span> <span class="w">out</span> <span class="g">4,210</span><br>
+          <span class="w">Tools:</span> <span class="g">23</span> <span class="w">calls · avg</span> <span class="g">310ms</span><br>
+        </div>
+        <div class="proj-results">
+          <div class="proj-results-title">Run summary</div>
+          <div class="result-row"><span class="result-label">Tests passed</span><span class="result-val" style="color:#4ade80">4 / 6</span></div>
+          <div class="result-row"><span class="result-label">Wall time</span><span class="result-val" style="color:#f1f5f9">18.4s</span></div>
+          <div class="result-row"><span class="result-label">Total tokens</span><span class="result-val" style="color:#c084fc">28.4k</span></div>
+          <div class="result-row"><span class="result-label">Tool invocations</span><span class="result-val" style="color:#60a5fa">23</span></div>
+          <div class="result-row"><span class="result-label">Avg latency</span><span class="result-val" style="color:#f1f5f9">310ms</span></div>
+          <div class="result-row"><span class="result-label">CI export</span><span class="result-val" style="color:#4ade80">✔ ready</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-eyebrow">Skills & experience</div>
+  <h2 class="section-title">The stack behind the work</h2>
+  <div class="skills-layout">
+    <div>
+      <div class="skill-group">
+        <div class="skill-group-title">AI & Claude</div>
+        <div class="skill-pill-row">
+          <span class="skill-pill pill-purple">Claude Code</span>
+          <span class="skill-pill pill-purple">Claude AI automations</span>
+          <span class="skill-pill pill-purple">MCP servers</span>
+          <span class="skill-pill pill-purple">Anthropic API</span>
+          <span class="skill-pill pill-purple">AI agents</span>
+          <span class="skill-pill pill-purple">Prompt engineering</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Frontend</div>
+        <div class="skill-pill-row">
+          <span class="skill-pill pill-teal">HTML / CSS</span>
+          <span class="skill-pill pill-teal">JavaScript</span>
+          <span class="skill-pill pill-teal">React</span>
+          <span class="skill-pill pill-teal">Responsive design</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Testing & CI</div>
+        <div class="skill-pill-row">
+          <span class="skill-pill pill-coral">Test harnesses</span>
+          <span class="skill-pill pill-coral">CI pipelines</span>
+          <span class="skill-pill pill-coral">Structured logging</span>
+          <span class="skill-pill pill-coral">Benchmarking</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Backend & integrations</div>
+        <div class="skill-pill-row">
+          <span class="skill-pill pill-amber">Node.js</span>
+          <span class="skill-pill pill-amber">Python</span>
+          <span class="skill-pill pill-amber">REST APIs</span>
+          <span class="skill-pill pill-green">Notion</span>
+          <span class="skill-pill pill-green">Slack</span>
+          <span class="skill-pill pill-green">Gmail</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-title">Claude Code & AI Automation Developer</div>
+          <div class="exp-date">2024 — present</div>
+        </div>
+        <div class="exp-company">Freelance / Upwork</div>
+        <div class="exp-desc">Building production websites, AI automation workflows, MCP integrations, and agent systems for clients using Claude Code as the core engineering workflow.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-title">AI Automation Engineer</div>
+          <div class="exp-date">2022 — 2024</div>
+        </div>
+        <div class="exp-company">Independent projects</div>
+        <div class="exp-desc">Designed and shipped agent workflows, API integrations, structured logging systems, and testing environments where reliability and reproducibility were non-negotiable.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-title">Web developer</div>
+          <div class="exp-date">2020 — 2022</div>
+        </div>
+        <div class="exp-company">Various clients</div>
+        <div class="exp-desc">Full-stack web development across multiple industries — responsive sites, dashboards, and custom tooling.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-card">
+    <h2>Ready to build something?</h2>
+    <p>I'm available for new projects — websites, Claude AI automations, MCP plugins, testing infrastructure, or anything Claude Code can power. Let's talk on Upwork or reach out directly.</p>
+    <div class="contact-links">
+      <a href="mailto:olaoluwaezekiel1501@gmail.com" class="contact-link cl-email">✉ Email me</a>
+      <a href="https://www.upwork.com/freelancers/~011c0f4ce041d57edf" target="_blank" class="contact-link cl-upwork">⬆ Upwork</a>
+      <a href="https://github.com/olaoluwalacatto-design" target="_blank" class="contact-link cl-github">⌥ GitHub</a>
+      <a href="https://www.linkedin.com/in/davidolaoye1501?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="contact-link cl-linkedin">in LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Ezekiel Adesina · Built with Claude Code · <a href="mailto:olaoluwaezekiel1501@gmail.com" style="color:var(--purple);text-decoration:none">olaoluwaezekiel1501@gmail.com</a></footer>
+
+</body>
+</html>
